@@ -5,9 +5,9 @@
   --bar: #21262d;
   --fg: #c9d1d9;
   --dim: #8b949e;
-  --green: #3fb950;
+  --amber: #ffa31a;
   --blue: #58a6ff;
-  --yellow: #e3b341;
+  --sky: #79c0ff;
   --red: #ff5f56;
   --ora: #ffbd2e;
   --grn: #27c93f;
@@ -88,9 +88,9 @@ body {
   margin-top: 0;
 }
 
-/* Color y grosor del texto del usuario en el comando */
+/* Color ámbar y grosor del texto del usuario en el comando */
 .p {
-  color: var(--green);
+  color: var(--amber);
   font-weight: 700;
 }
 
@@ -116,9 +116,9 @@ body {
   list-style: none;
 }
 
-/* Color amarillo para destacar palabras o carpetas */
+/* Color azul claro para destacar palabras o carpetas (así no se confunde con el ámbar) */
 .k {
-  color: var(--yellow);
+  color: var(--sky);
 }
 
 /* Color gris oscuro para textos secundarios */
@@ -175,12 +175,12 @@ h1 {
   color: #fff;
 }
 
-/* Cuadrado verde que simula la escritura en consola */
+/* Cuadrado ámbar que simula la escritura en consola */
 .cursor {
   display: inline-block;
   width: 9px;
   height: 1.1em;
-  background: var(--green);
+  background: var(--amber);
   vertical-align: text-bottom;
   animation: b 1s steps(1) infinite;
 }

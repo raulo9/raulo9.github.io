@@ -1,17 +1,22 @@
-/* Variables de colores: fondo oscuro neutro de GitHub y tres acentos suaves,
-   uno para cada tipo de elemento, para que no se confundan entre si:
+/* Variables de colores: fondo oscuro neutro de GitHub y la misma paleta que mi README.
    - verde: el prompt (raul@madrid) y el cursor, como en una terminal real
-   - azul: las etiquetas de categoria (frontend/, linkedin, ...)
-   - morado: los enlaces, que ademas llevan subrayado */
+   - azul: los comandos y las etiquetas
+   - morado: los enlaces, que ademas llevan subrayado
+   - cada area de tecnologias tiene su color: frontend azul, backend morado,
+     bases de datos verde y herramientas naranja */
 :root {
   --bg: #0d1117;
   --line: #21262d;
   --fg: #c9d1d9;
   --strong: #e6edf3;
   --dim: #8b949e;
-  --accent: #7ab8ff;
-  --prompt: #7ee787;
-  --link: #d2a8ff;
+  --blue: #79c0ff;
+  --purple: #d2a8ff;
+  --green: #7ee787;
+  --orange: #ffa657;
+  --accent: var(--blue);
+  --prompt: var(--green);
+  --link: var(--purple);
 }
 
 /* Reseteo basico para quitar margenes y ajustar bordes */
@@ -102,9 +107,9 @@ body {
   font-style: normal;
 }
 
-/* Comando escrito en blanco suave */
+/* Comando en azul, igual que en la franja de comandos del README */
 .cmd {
-  color: var(--strong);
+  color: var(--blue);
 }
 
 /* Margen del resultado del comando */
@@ -144,25 +149,95 @@ a:hover, a:focus-visible {
   outline: none;
 }
 
-/* Chips de tecnologias: un unico estilo neutro para todas */
+/* Colores de cada area, reutilizables en cualquier texto */
+.c-front { color: var(--blue); }
+.c-back  { color: var(--purple); }
+.c-bbdd  { color: var(--green); }
+.c-tools { color: var(--orange); }
+
+/* Chips de tecnologias: el borde y el fondo toman el color de su area (variable --c) */
+/* Si un chip no esta dentro de un area, usa el azul por defecto */
 .tag {
   display: inline-block;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--c, var(--blue)) 45%, transparent);
   border-radius: 6px;
   padding: 1px 10px;
   margin: 3px 4px;
   font-size: 13px;
   font-weight: 500;
   color: var(--fg);
-  background: rgba(122, 184, 255, 0.05);
+  background: color-mix(in srgb, var(--c, var(--blue)) 8%, transparent);
+}
+
+/* Cada fila de tecnologias define su color y lo heredan su nombre y sus chips */
+.tecnologias .front { --c: var(--blue); }
+.tecnologias .back  { --c: var(--purple); }
+.tecnologias .bbdd  { --c: var(--green); }
+.tecnologias .tools { --c: var(--orange); }
+
+/* Nombre del area con ancho fijo para que los chips queden alineados en columna */
+.tecnologias .area {
+  display: inline-block;
+  min-width: 15ch;
+  color: var(--c);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* En movil el nombre del area va encima de sus chips */
+@media (max-width: 560px) {
+  .tecnologias li { margin-bottom: 8px; }
+  .tecnologias .area { display: block; }
 }
 
 /* Titulo principal: blanco suave y algo mas compacto */
 h1 {
-  font-size: clamp(20px, 4vw, 28px);
+  font-size: clamp(22px, 5vw, 34px);
   font-weight: 700;
   color: var(--strong);
   letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+/* Puesto bajo mi nombre, en azul como en el README */
+.puesto {
+  color: var(--blue);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Linea con la ubicacion a la izquierda y las areas a la derecha; en pantallas pequenas se coloca debajo */
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* Filo de color en degradado bajo la cabecera (azul, morado y verde) */
+.filo {
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--purple), var(--green));
+  opacity: 0.85;
+}
+
+/* Frase principal de "sobre mi" en blanco, con las palabras clave en negrita de color */
+.fuerte {
+  color: var(--strong);
+}
+
+.fuerte b {
+  font-weight: 700;
+}
+
+/* Linea secundaria de "sobre mi" algo mas pequena */
+.out p.dim {
+  font-size: 13px;
+  margin-top: 4px;
 }
 
 /* Cursor en verde, igual que el prompt, que parpadea en espera de ordenes */

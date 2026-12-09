@@ -33,23 +33,33 @@
     <!-- SECCIÓN 1: INICIO (comando whoami con mi nombre y título profesional) -->
     <div class="line fade" style="animation-delay:.1s">
       <div class="p">raul@madrid<span class="dim">:</span><i>~</i><span class="dim">$</span> <span class="cmd">whoami</span></div>
-      <div class="out"><h1>Raúl Oliva García</h1><span class="dim">Desarrollador de Aplicaciones Web (DAW) · Madrid</span></div>
+      <div class="out cabecera">
+        <h1>Raúl Oliva García</h1>
+        <p class="puesto">Desarrollador de Aplicaciones Web</p>
+        <!-- Ubicación a la izquierda y áreas a la derecha, cada área con su color (igual que en mi README) -->
+        <p class="sub"><span class="dim">Madrid, España</span><span><span class="c-front">frontend</span> <span class="dim">·</span> <span class="c-back">backend</span> <span class="dim">·</span> <span class="c-bbdd">bases de datos</span></span></p>
+        <!-- Filo de color en degradado bajo la cabecera -->
+        <div class="filo"></div>
+      </div>
     </div>
 
-    <!-- SECCIÓN 2: SOBRE MÍ (comando cat sobre_mi.txt con mi presentación y enfoque) -->
+    <!-- SECCIÓN 2: SOBRE MÍ (comando cat sobre_mi.txt: idea principal con dos palabras clave en color y una línea secundaria en gris) -->
     <div class="line fade" style="animation-delay:.3s">
       <div class="p">raul@madrid<span class="dim">:</span><i>~</i><span class="dim">$</span> <span class="cmd">cat sobre_mi.txt</span></div>
-      <div class="out">Combino base técnica con experiencia en proyectos reales, enfocado en eficiencia, resolución de problemas y aprendizaje continuo.</div>
+      <div class="out">
+        <p class="fuerte">Combino <b class="c-back">base técnica</b> con experiencia en <b class="c-back">proyectos reales</b>.</p>
+        <p class="dim">Me centro en la eficiencia, la resolución de problemas y el aprendizaje continuo.</p>
+      </div>
     </div>
 
-    <!-- SECCIÓN 3: HABILIDADES (comando ls -l ~/tecnologias dividido por áreas con etiquetas neutras) -->
+    <!-- SECCIÓN 3: HABILIDADES (comando ls -l ~/tecnologias dividido por áreas; cada área tiene su color en el nombre y en sus etiquetas) -->
     <div class="line fade" style="animation-delay:.5s">
       <div class="p">raul@madrid<span class="dim">:</span><i>~</i><span class="dim">$</span> <span class="cmd">ls -l ~/tecnologias</span></div>
-      <div class="out"><ul>
-        <li><span class="k">frontend/</span> <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">Bootstrap</span><span class="tag">Responsive</span></li>
-        <li><span class="k">backend/</span>&nbsp;&nbsp;<span class="tag">Java</span><span class="tag">Python</span><span class="tag">PHP</span></li>
-        <li><span class="k">bbdd/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">MySQL</span><span class="tag">SQL</span></li>
-        <li><span class="k">tools/</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></li>
+      <div class="out"><ul class="tecnologias">
+        <li class="front"><span class="area">Frontend</span> <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">Bootstrap</span><span class="tag">Responsive</span></li>
+        <li class="back"><span class="area">Backend</span> <span class="tag">Java</span><span class="tag">Python</span><span class="tag">PHP</span></li>
+        <li class="bbdd"><span class="area">Bases de datos</span> <span class="tag">MySQL</span><span class="tag">SQL</span></li>
+        <li class="tools"><span class="area">Herramientas</span> <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></li>
       </ul></div>
     </div>
 
@@ -69,10 +79,11 @@
     <div class="line fade" style="animation-delay:.9s">
       <div class="p">raul@madrid<span class="dim">:</span><i>~</i><span class="dim">$</span> <span class="cmd">cat contacto.conf</span></div>
       <div class="out"><ul>
-        <li><span class="k">linkedin</span> = <a href="https://www.linkedin.com/in/raul-oliva-garc%C3%ADa">linkedin.com/in/raul-oliva-garcía</a></li>
-        <li><span class="k">email</span>&nbsp;&nbsp;&nbsp; = <a href="mailto:rauloliva2001@gmail.com">rauloliva2001@gmail.com</a></li>
-        <li><span class="k">github</span>&nbsp;&nbsp; = <a href="https://github.com/raulo9">github.com/raulo9</a></li>
-        <li><span class="k">cv</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <a href="cv/CURRÍCULUM_VITAE_Raúl_Oliva.pdf" target="_blank">CURRÍCULUM_VITAE_Raúl_Oliva.pdf</a></li>
+        <!-- Cada dato de contacto con su color, igual que los botones del README -->
+        <li><span class="k c-front">linkedin</span> = <a href="https://www.linkedin.com/in/raul-oliva-garc%C3%ADa">linkedin.com/in/raul-oliva-garcía</a></li>
+        <li><span class="k c-bbdd">email</span>&nbsp;&nbsp;&nbsp; = <a href="mailto:rauloliva2001@gmail.com">rauloliva2001@gmail.com</a></li>
+        <li><span class="k c-back">github</span>&nbsp;&nbsp; = <a href="https://github.com/raulo9">github.com/raulo9</a></li>
+        <li><span class="k c-tools">cv</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <a href="cv/CURRÍCULUM_VITAE_Raúl_Oliva.pdf" target="_blank">CURRÍCULUM_VITAE_Raúl_Oliva.pdf</a></li>
       </ul></div>
     </div>
 

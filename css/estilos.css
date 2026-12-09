@@ -1,16 +1,11 @@
-/* Variables de colores para toda la web */
+/* Variables de colores: fondo oscuro neutro de GitHub, un solo acento azul suave */
 :root {
   --bg: #0d1117;
-  --win: #161b22;
-  --bar: #21262d;
+  --line: #21262d;
   --fg: #c9d1d9;
+  --strong: #e6edf3;
   --dim: #8b949e;
-  --amber: #ffa31a;
-  --blue: #58a6ff;
-  --sky: #79c0ff;
-  --red: #ff5f56;
-  --ora: #ffbd2e;
-  --grn: #27c93f;
+  --accent: #7ab8ff;
 }
 
 /* Reseteo basico para quitar margenes y ajustar bordes */
@@ -20,12 +15,12 @@
   padding: 0;
 }
 
-/* Activacion del desplazamiento suave en toda la web */
+/* Desplazamiento suave al moverse entre secciones */
 html {
   scroll-behavior: smooth;
 }
 
-/* Estilos del fondo general texto y fuente principal */
+/* Fondo general, texto y tipografia principal */
 body {
   background: var(--bg);
   color: var(--fg);
@@ -36,31 +31,32 @@ body {
   padding: clamp(12px, 4vw, 48px);
 }
 
-/* Caja principal que simula la ventana de comandos */
+/* Caja principal que simula la ventana de comandos: mismo fondo que la barra, borde sutil */
 .term {
   max-width: 860px;
   margin: 0 auto;
-  background: var(--win);
-  border: 1px solid #30363d;
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
   overflow: hidden;
 }
 
-/* Barra superior de la ventana de comandos */
+/* Barra superior: mismo fondo que el cuerpo y una linea divisoria fina */
 .bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--bar);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
   padding: 10px 14px;
 }
 
-/* Botones de colores cerrar minimizar y maximizar */
+/* Botones de la ventana: discretos, en gris */
 .dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
+  background: #30363d;
 }
 
 /* Texto de la barra superior */
@@ -88,24 +84,24 @@ body {
   margin-top: 0;
 }
 
-/* Color ámbar y grosor del texto del usuario en el comando */
+/* Usuario del prompt en azul de acento */
 .p {
-  color: var(--amber);
+  color: var(--accent);
   font-weight: 700;
 }
 
-/* Color azul para la ruta del comando */
+/* Ruta y separadores del prompt en gris */
 .p i {
-  color: var(--blue);
+  color: var(--dim);
   font-style: normal;
 }
 
-/* Color blanco para el comando escrito */
+/* Comando escrito en blanco suave */
 .cmd {
-  color: #fff;
+  color: var(--strong);
 }
 
-/* Color y margen del resultado del comando */
+/* Margen del resultado del comando */
 .out {
   margin: 6px 0 0 0;
   color: var(--fg);
@@ -116,71 +112,57 @@ body {
   list-style: none;
 }
 
-/* Color azul claro para destacar palabras o carpetas (así no se confunde con el ámbar) */
+/* Etiquetas de categoria en azul de acento */
 .k {
-  color: var(--sky);
+  color: var(--accent);
 }
 
-/* Color gris oscuro para textos secundarios */
+/* Textos secundarios en gris */
 .dim {
   color: var(--dim);
 }
 
-/* Estilos de los enlaces interactivos */
+/* Enlaces en azul de acento con subrayado discreto al pasar el raton */
 a {
-  color: var(--blue);
+  color: var(--accent);
   text-decoration: none;
   border-bottom: 1px dashed transparent;
   transition: 0.15s;
 }
 
-/* Efecto al pasar el raton por los enlaces */
 a:hover, a:focus-visible {
-  color: #fff;
-  border-bottom-color: var(--blue);
+  color: var(--strong);
+  border-bottom-color: var(--accent);
   outline: none;
 }
 
-/* Cajas pequenas para las tecnologias usadas */
+/* Chips de tecnologias: un unico estilo neutro para todas */
 .tag {
   display: inline-block;
-  border: 1px solid #30363d;
+  border: 1px solid var(--line);
   border-radius: 6px;
   padding: 1px 10px;
   margin: 3px 4px;
   font-size: 13px;
   font-weight: 500;
-  background: rgba(255, 255, 255, 0.02);
+  color: var(--fg);
+  background: rgba(122, 184, 255, 0.05);
 }
 
-/* Colores especificos para cada tecnologia de la lista */
-.tag-html { color: #e34f26; border-color: #e34f26; }
-.tag-css { color: #264de4; border-color: #264de4; }
-.tag-js { color: #f7df1e; border-color: #d4b830; }
-.tag-tailwind { color: #38bdf8; border-color: #0ea5e9; }
-.tag-bootstrap { color: #7952b3; border-color: #7952b3; }
-.tag-responsive { color: #94a3b8; border-color: #64748b; }
-.tag-java { color: #ea2d2e; border-color: #b02525; }
-.tag-python { color: #3776ab; border-color: #2b5b84; }
-.tag-php { color: #8993be; border-color: #6c7eb7; }
-.tag-mysql { color: #00758f; border-color: #00758f; }
-.tag-sql { color: #22c55e; border-color: #16a34a; }
-.tag-git { color: #f05032; border-color: #c83e24; }
-.tag-github { color: #cbd5e1; border-color: #64748b; }
-.tag-vscode { color: #007acc; border-color: #007acc; }
-
-/* Titulo principal adaptado segun la pantalla */
+/* Titulo principal: blanco suave y algo mas compacto */
 h1 {
   font-size: clamp(20px, 4vw, 28px);
-  color: #fff;
+  font-weight: 700;
+  color: var(--strong);
+  letter-spacing: -0.01em;
 }
 
-/* Cuadrado ámbar que simula la escritura en consola */
+/* Cursor en azul de acento que parpadea en espera de ordenes */
 .cursor {
   display: inline-block;
   width: 9px;
   height: 1.1em;
-  background: var(--amber);
+  background: var(--accent);
   vertical-align: text-bottom;
   animation: b 1s steps(1) infinite;
 }

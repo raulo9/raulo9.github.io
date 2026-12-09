@@ -1,4 +1,8 @@
-/* Variables de colores: fondo oscuro neutro de GitHub, un solo acento azul suave */
+/* Variables de colores: fondo oscuro neutro de GitHub y tres acentos suaves,
+   uno para cada tipo de elemento, para que no se confundan entre si:
+   - verde: el prompt (raul@madrid) y el cursor, como en una terminal real
+   - azul: las etiquetas de categoria (frontend/, linkedin, ...)
+   - morado: los enlaces, que ademas llevan subrayado */
 :root {
   --bg: #0d1117;
   --line: #21262d;
@@ -6,6 +10,8 @@
   --strong: #e6edf3;
   --dim: #8b949e;
   --accent: #7ab8ff;
+  --prompt: #7ee787;
+  --link: #d2a8ff;
 }
 
 /* Reseteo basico para quitar margenes y ajustar bordes */
@@ -84,9 +90,9 @@ body {
   margin-top: 0;
 }
 
-/* Usuario del prompt en azul de acento */
+/* Usuario del prompt en verde, como en una terminal */
 .p {
-  color: var(--accent);
+  color: var(--prompt);
   font-weight: 700;
 }
 
@@ -122,17 +128,19 @@ body {
   color: var(--dim);
 }
 
-/* Enlaces en azul de acento con subrayado discreto al pasar el raton */
+/* Enlaces en morado y siempre subrayados (linea discontinua),
+   asi se distinguen de las etiquetas azules aunque no pases el raton */
 a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: none;
-  border-bottom: 1px dashed transparent;
+  border-bottom: 1px dashed rgba(210, 168, 255, 0.45);
   transition: 0.15s;
 }
 
+/* Al pasar el raton: texto blanco y subrayado continuo */
 a:hover, a:focus-visible {
   color: var(--strong);
-  border-bottom-color: var(--accent);
+  border-bottom: 1px solid var(--link);
   outline: none;
 }
 
@@ -157,12 +165,12 @@ h1 {
   letter-spacing: -0.01em;
 }
 
-/* Cursor en azul de acento que parpadea en espera de ordenes */
+/* Cursor en verde, igual que el prompt, que parpadea en espera de ordenes */
 .cursor {
   display: inline-block;
   width: 9px;
   height: 1.1em;
-  background: var(--accent);
+  background: var(--prompt);
   vertical-align: text-bottom;
   animation: b 1s steps(1) infinite;
 }
